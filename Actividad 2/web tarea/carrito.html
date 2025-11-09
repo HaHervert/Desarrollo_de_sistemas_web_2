@@ -1,0 +1,128 @@
+<!DOCTYPE html>  
+<html lang="es">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Carrito de Compras</title>  
+    <link rel="stylesheet" href="css/bootstrap.min.css">  
+    <script src="js/bootstrap.bundle.min.js" defer></script>  
+    <style>  
+        body {  
+            background-color: #f8f9fa;  
+        }  
+        .card {  
+            margin: 15px 0;  
+        }  
+        #cart-items {  
+            margin: 20px 0;  
+        }  
+    </style>  
+</head>  
+<body>  
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">  
+        <div class="container-fluid">  
+            <a class="navbar-brand" href="index.html">TiendaSara</a>  
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">  
+                <span class="navbar-toggler-icon"></span>  
+            </button>  
+            <div class="collapse navbar-collapse" id="navbarNav">  
+                <ul class="navbar-nav">  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="index.html">Inicio</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link active" href="carrito.html">Carrito</a>  
+                    </li>  
+                    <li class="nav-item">  
+                        <a class="nav-link" href="#">Categorías</a>  
+                    </li>  
+                </ul>  
+            </div>  
+        </div>  
+    </nav>  
+
+    <div class="container">  
+        <h1 class="mt-4">Tu Carrito de Compras</h1>  
+        <p>Aquí se mostrarán los productos que has añadido:</p>  
+
+        <div id="cart" class="row">  
+            <div class="col-md-4">  
+                <div class="card">  
+                    <div class="card-body">  
+                        <h5 class="card-title">Legión de Lenovo</h5>  
+                        <p class="card-text">Consola portátil con rendimiento potente y pantalla de 8.8”. Ideal para juegos en movimiento.</p>  
+                        <h6>$15,000.00</h6>  
+                        <button class="btn btn-danger remove-from-cart">Eliminar de Carrito</button>  
+                    </div>  
+                </div>  
+            </div>  
+
+            <div class="col-md-4">  
+                <div class="card">  
+                    <div class="card-body">  
+                        <h5 class="card-title">Aliado ROG X</h5>  
+                        <p class="card-text">Gamer portátil con pantalla táctil de 7” y capacidad excepcional. Ideal para juegos exigentes.</p>  
+                        <h6>$12,000.00</h6>  
+                        <button class="btn btn-danger remove-from-cart">Eliminar de Carrito</button>  
+                    </div>  
+                </div>  
+            </div>  
+
+            <div class="col-md-4">  
+                <div class="card">  
+                    <div class="card-body">  
+                        <h5 class="card-title">Accer Nitro 5</h5>  
+                        <p class="card-text">Portátil para gaming con una poderosa GPU y pantalla Full HD de 15.6”. Perfecto para gamers.</p>  
+                        <h6>$22,000.00</h6>  
+                        <button class="btn btn-danger remove-from-cart">Eliminar de Carrito</button>  
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+
+        <h2>Productos en tu Carrito:</h2>  
+        <ul id="cart-items" class="list-group">  
+            <!-- Aquí se agregarán los elementos del carrito -->  
+        </ul>  
+
+        <button id="checkout" class="btn btn-success mt-3">Finalizar Compra</button>  
+    </div>  
+
+    <script>  
+        const cartItems = [];  
+
+        const updateCart = () => {  
+            const cartList = document.getElementById('cart-items');  
+            cartList.innerHTML = '';  
+            cartItems.forEach((item, index) => {  
+                const li = document.createElement('li');  
+                li.className = 'list-group-item d-flex justify-content-between align-items-center';  
+                li.textContent = item;  
+                const deleteButton = document.createElement('button');  
+                deleteButton.className = 'btn btn-danger btn-sm';  
+                deleteButton.textContent = 'Eliminar';  
+                deleteButton.onclick = () => {  
+                    cartItems.splice(index, 1); // Eliminar del array  
+                    updateCart(); // Actualizar la vista del carrito  
+                };  
+                li.appendChild(deleteButton);  
+                cartList.appendChild(li);  
+            });  
+        };  
+
+        document.querySelectorAll('.remove-from-cart').forEach(button => {  
+            button.addEventListener('click', (event) => {  
+                const productInfo = event.target.parentElement.querySelector('.card-title').innerText + " - " + event.target.parentElement.querySelector('.card-text').innerText;  
+                if (!cartItems.includes(productInfo)) {  
+                    cartItems.push(productInfo);  
+                }  
+                updateCart();  
+            });  
+        });  
+
+        document.getElementById('checkout').addEventListener('click', () => {  
+            alert('¡Gracias por tu compra!');  
+        });  
+    </script>  
+</body>  
+</html>
